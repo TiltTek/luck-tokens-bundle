@@ -26,12 +26,12 @@
         "psr/event-dispatcher": "^1.0",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2",
-        "tilttek/luck-tokens": "^0.1@dev"
+        "tilttek/luck-tokens": "^0.2@dev"
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
-        "phil/privacy-bundle": "^0.6@dev",
+        "phil/privacy-bundle": "^0.6@dev || ^0.7@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/clock": "^8.2",
         "symfony/event-dispatcher": "^8.2",
@@ -64,7 +64,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }
