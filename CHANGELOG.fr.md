@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e3e518104736361d3256d4bb1629eeb71ba35569cc9d3d2fbcb74cf9dcc6d64e -->
+<!-- phil-dev source-sha256=551cf6904f2b744b052ee3ba81b35a3c43ecf9f4824bfa76697e6b2ecbad6512 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `tilttek/luck-tokens-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-29
+
+### Sécurité
+
+- Sur MySQL et MariaDB, les jetons d'un membre ne sont plus dépensés, listés ni effacés comme ceux d'un membre dont
+  l'identifiant ne diffère que par des espaces finales, que ces bases ignorent, et le registre d'une table n'est plus lu
+  comme celui d'une autre : les longueurs sont comparées aussi. Il n'y a pas de migration.
+
+### Ajouté
+
+- `LockedLuckTokens::replaceHolder()` : un meneur de jeu déplace tous les jetons d'un personnage vers celui qui le
+  remplace, sous les verrous des deux et dans une seule transaction ; `LuckTokens::previewReplacement()` dit avant ce
+  qui serait déplacé.
+
+### Modifié
+
+- Exige `tilttek/luck-tokens` 0.3. Aucune migration : les deux nouveaux types d'entrées tiennent dans les colonnes
+  existantes.
+- Un personnage remplacé ne reçoit plus rien au début d'une séance : `DbalTokenLedger::holders()` le laisse de côté.
 
 ## 0.2.0-alpha - 2026-12-26
 

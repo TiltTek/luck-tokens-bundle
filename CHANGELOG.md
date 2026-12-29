@@ -6,6 +6,24 @@ All notable changes to `tilttek/luck-tokens-bundle` will be documented in this f
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-29
+
+### Security
+
+- On MySQL and MariaDB, the tokens of a member are no longer spent, listed or erased as those of a member whose
+  identifier differs by final spaces only, which these databases ignore, and the ledger of a table is no longer read as
+  that of another: the lengths are compared too. There is no migration.
+
+### Added
+
+- `LockedLuckTokens::replaceHolder()`: a game master moves every token of a character to the one who replaces it, under
+  the locks of both and in one transaction; `LuckTokens::previewReplacement()` tells what would move before.
+
+### Changed
+
+- Requires `tilttek/luck-tokens` 0.3. No migration: the two new types of entries fit the columns there are.
+- A character replaced receives nothing more at the start of a session: `DbalTokenLedger::holders()` leaves it out.
+
 ## 0.2.0-alpha - 2026-12-26
 
 ### Added
